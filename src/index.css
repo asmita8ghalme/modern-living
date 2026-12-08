@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --ivory: #EEE6D9;
+  --beige: #DACDB7;
+  --gold: #C6A574;
+  --charcoal: #252525;
+  --white: #FFFFFF;
+  --warmgrey: #8C8378;
+}
+
+@layer base {
+  html {
+    background-color: var(--ivory);
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-ivory text-charcoal font-sans antialiased;
+    margin: 0;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif font-medium tracking-tight;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--white);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center rounded-full bg-gold px-7 py-3 text-sm font-medium tracking-wide text-white transition hover:bg-gold-dark;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-full border border-charcoal/30 px-7 py-3 text-sm font-medium tracking-wide text-charcoal transition hover:border-gold hover:text-gold-dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Premium buttons */
+.btn-gold { background-color: #3A2A21; color: #F7F1E6; border: 1px solid #3A2A21; box-shadow: 0 8px 20px -10px rgba(58, 42, 33, 0.55); }
+.btn-gold:hover { background-color: #C6A574; border-color: #C6A574; color: #2A1D15; }
+.btn-outline { border-color: #3A2A21; color: #3A2A21; }
+.btn-outline:hover { background-color: #3A2A21; border-color: #3A2A21; color: #F7F1E6; }
+/* End premium buttons */
