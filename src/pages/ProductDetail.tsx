@@ -45,10 +45,43 @@ const details: Record<string, { materials: string[]; care: string }> = {
     materials: ['Solid wood top', 'Trestle legs in matching wood', 'Bench included'],
     care: 'Wipe with a soft, slightly damp cloth. Use placemats for hot dishes.',
   },
+  'oakline-work-desk': {
+    materials: ['Engineered wood top with oak veneer', 'Integrated two-drawer unit', 'Brushed gold metal handles'],
+    care: 'Wipe with a soft, slightly damp cloth. Avoid harsh cleaners.',
+  },
+  'ergo-office-chair': {
+    materials: ['Padded seat and back', 'Soft woven upholstery', 'Five-star base with smooth-rolling castors'],
+    care: 'Vacuum gently and spot clean the upholstery.',
+  },
+  'aurelia-floor-lamp': {
+    materials: ['Brushed gold metal pole and base', 'Soft fabric-style shade'],
+    care: 'Dust with a dry cloth. Use a bulb that fits the lamp rating.',
+  },
+  'luna-table-lamp': {
+    materials: ['Ceramic-style base', 'Brushed gold metal details', 'Soft fabric-style shade'],
+    care: 'Dust with a dry cloth. Use a bulb that fits the lamp rating.',
+  },
+  'serene-vase-set': {
+    materials: ['Three sculpted vases', 'Solid wood tray'],
+    care: 'Wipe clean with a soft cloth. Not for hot liquids.',
+  },
+  'woven-area-rug': {
+    materials: ['Soft woven fibres', 'Low-pile finish'],
+    care: 'Vacuum regularly and spot clean spills straight away.',
+  },
   'lounge-chair': {
     materials: ['Solid wood frame', 'High-resilience foam padding', 'Soft woven upholstery', 'Brushed gold metal legs'],
     care: 'Vacuum gently and spot clean with a damp cloth.',
   },
+}
+
+const categoryInfo: Record<string, { materials: string[]; care: string }> = {
+  'Living Room': { materials: ['Solid wood frame', 'High-resilience foam padding', 'Soft woven upholstery'], care: 'Vacuum gently and spot clean with a damp cloth.' },
+  Bedroom: { materials: ['Solid wood frame', 'Padded or slatted headboard', 'Brushed gold metal details'], care: 'Vacuum the upholstery and spot clean. Mattress sold separately.' },
+  'Dining Room': { materials: ['Solid wood construction', 'Satin finish', 'Matching legs and frame'], care: 'Wipe spills at once with a soft cloth. Use placemats for hot dishes.' },
+  'Office Furniture': { materials: ['Engineered wood and metal', 'Smooth, durable finish', 'Padded seating where shown'], care: 'Wipe with a soft, slightly damp cloth. Avoid harsh cleaners.' },
+  Lighting: { materials: ['Brushed gold metal', 'Soft fabric-style shade'], care: 'Dust with a dry cloth. Use a bulb that fits the lamp rating.' },
+  'Home Decor': { materials: ['Hand-finished surfaces', 'Natural, soft-toned materials'], care: 'Wipe clean with a soft cloth.' },
 }
 
 function Detail({ product }: { product: Product }) {
@@ -58,7 +91,7 @@ function Detail({ product }: { product: Product }) {
   const [view, setView] = useState<'3d' | 'photo'>('3d')
   const liked = wishlist.includes(product.id)
   const color = product.colors.find((c) => c.name === colorName) ?? product.colors[0]
-  const info = details[product.id]
+  const info = details[product.id] ?? categoryInfo[product.category]
   const related = [
     ...products.filter((p) => p.id !== product.id && p.category === product.category),
     ...products.filter((p) => p.id !== product.id && p.category !== product.category),

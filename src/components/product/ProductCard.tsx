@@ -18,6 +18,9 @@ export default function ProductCard({ product, onQuickView }: Props) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const liked = wishlist.includes(product.id)
 
+        {console.log(product.image)}
+
+
   return (
     <article
       onMouseMove={(e) => {
